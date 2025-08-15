@@ -2,8 +2,8 @@
 
 import { useFormState, useFormStatus } from 'react-dom';
 import { useEffect } from 'react';
-import { handleEnquiry, EnquiryFormSchema } from '@/app/actions';
-import type { EnquiryFormState } from '@/app/actions';
+import { handleEnquiry } from '@/app/actions';
+import type { EnquiryFormState } from '@/lib/schema';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
