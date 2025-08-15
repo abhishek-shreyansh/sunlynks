@@ -1,7 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect } from 'react';
+import { useActionState, useEffect } from 'react';
+import { useFormStatus } from 'react-dom';
 import { handleEnquiry } from '@/app/actions';
 import type { EnquiryFormState } from '@/lib/schema';
 import { Button } from '@/components/ui/button';
@@ -26,7 +26,7 @@ function SubmitButton() {
 export function EnquiryForm() {
   const { toast } = useToast();
   const initialState: EnquiryFormState = { message: '' };
-  const [state, formAction] = useFormState(handleEnquiry, initialState);
+  const [state, formAction] = useActionState(handleEnquiry, initialState);
 
   useEffect(() => {
     if (state.message && !state.data) {
