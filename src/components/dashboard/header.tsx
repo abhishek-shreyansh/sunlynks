@@ -10,16 +10,14 @@ import {
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { Sun } from 'lucide-react';
 
 export function DashboardHeader() {
   return (
-    <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6 sticky top-0 z-30">
+    <header className="flex h-14 shrink-0 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6 sticky top-0 z-30">
         <div className="flex items-center gap-2">
             <SidebarTrigger className="md:hidden" />
             <Link href="/" className="hidden md:flex items-center justify-center" prefetch={false}>
-                <Sun className="h-6 w-6 text-primary" />
-                <span className="ml-2 text-xl font-bold">Sunlynks</span>
+                <span className="text-xl font-bold">Sunlynks</span>
             </Link>
         </div>
 
