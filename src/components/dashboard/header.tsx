@@ -8,39 +8,86 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import {
+  LayoutDashboard,
+  FileText,
+  Youtube,
+  Wrench,
+  Users,
+  Settings,
+  LogOut,
+  MoreVertical,
+} from 'lucide-react';
 
 export function DashboardHeader() {
   return (
     <header className="flex h-14 shrink-0 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6 sticky top-0 z-30">
-        <div className="flex items-center gap-2">
-            <SidebarTrigger className="md:hidden" />
-            <Link href="/" className="hidden md:flex items-center justify-center" prefetch={false}>
-                <span className="text-xl font-bold">Sunlynks</span>
-            </Link>
-        </div>
+      <div className="flex items-center gap-2">
+        <SidebarTrigger className="md:hidden" />
+        <Link
+          href="/"
+          className="hidden md:flex items-center justify-center"
+          prefetch={false}
+        >
+          <span className="text-xl font-bold">Sunlynks</span>
+        </Link>
+      </div>
 
       <div className="w-full flex-1">
         {/* Can add a search bar here later */}
       </div>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="secondary" size="icon" className="rounded-full">
-            <Avatar>
-              <AvatarImage src="https://placehold.co/40x40.png" data-ai-hint="person portrait" alt="@user" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-            <span className="sr-only">Toggle user menu</span>
+          <Button variant="ghost" size="icon">
+            <MoreVertical className="h-5 w-5" />
+            <span className="sr-only">Toggle menu</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
+          <DropdownMenuLabel>Navigation</DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>Settings</DropdownMenuItem>
-          <DropdownMenuItem>Support</DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href="/dashboard">
+              <LayoutDashboard className="mr-2 h-4 w-4" />
+              <span>Dashboard</span>
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href="/dashboard/enquiry">
+              <FileText className="mr-2 h-4 w-4" />
+              <span>New Enquiry</span>
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href="/dashboard/education">
+              <Youtube className="mr-2 h-4 w-4" />
+              <span>Education</span>
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href="/dashboard/customize">
+              <Wrench className="mr-2 h-4 w-4" />
+              <span>Customize System</span>
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href="/dashboard/provider/enquiries">
+              <Users className="mr-2 h-4 w-4" />
+              <span>Provider Enquiries</span>
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>Logout</DropdownMenuItem>
+          <DropdownMenuItem>
+            <Settings className="mr-2 h-4 w-4" />
+            <span>Settings</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href="/">
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>Log Out</span>
+            </Link>
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </header>
