@@ -23,30 +23,19 @@ import Image from 'next/image';
 
 export function DashboardHeader() {
   return (
-    <header className="flex h-14 shrink-0 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6 sticky top-0 z-30">
-      <div className="flex items-center gap-2">
-        <SidebarTrigger className="md:hidden" />
-        <Link
-          href="/"
-          className="hidden md:flex items-center justify-center"
-          prefetch={false}
-        >
-          <Image src="/logo.png" alt="Sunlynks Logo" width={120} height={30} />
-        </Link>
-      </div>
-
-      <div className="w-full flex-1">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+      <SidebarTrigger className="md:hidden" />
+      <div className="relative ml-auto flex-1 md:grow-0">
         {/* Can add a search bar here later */}
       </div>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon">
-            <MoreVertical className="h-5 w-5" />
-            <span className="sr-only">Toggle menu</span>
+          <Button variant="outline" size="icon" className="overflow-hidden rounded-full">
+             <MoreVertical className="h-5 w-5" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Navigation</DropdownMenuLabel>
+          <DropdownMenuLabel>My Account</DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
             <Link href="/dashboard">

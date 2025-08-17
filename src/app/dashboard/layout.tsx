@@ -28,7 +28,7 @@ import { Toaster } from '@/components/ui/toaster';
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider>
-      <div className="min-h-screen w-full">
+      <div className="min-h-screen w-full bg-muted/40">
         <Sidebar>
           <SidebarHeader>
             <Link href="/" className="flex items-center justify-center md:hidden" prefetch={false}>
@@ -79,14 +79,12 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             </SidebarMenu>
           </SidebarFooter>
         </Sidebar>
-        <SidebarInset>
-          <div className="flex flex-col h-screen">
+        <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
             <DashboardHeader />
-            <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 bg-background overflow-auto">
+            <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 bg-transparent">
               {children}
             </main>
-          </div>
-        </SidebarInset>
+        </div>
         <Toaster />
       </div>
     </SidebarProvider>
