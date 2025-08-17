@@ -8,8 +8,8 @@ import {
   Wrench,
   Users,
   LogOut,
-  Sun,
 } from 'lucide-react';
+import Image from 'next/image';
 
 import {
   SidebarProvider,
@@ -32,8 +32,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         <Sidebar>
           <SidebarHeader>
             <Link href="/" className="flex items-center justify-center md:hidden" prefetch={false}>
-                <Sun className="h-6 w-6 text-primary" />
-                <span className="ml-2 text-xl font-bold">Sunlynks</span>
+                <Image src="/logo.png" alt="Sunlynks Logo" width="120" height="30" />
             </Link>
           </SidebarHeader>
           <SidebarContent>

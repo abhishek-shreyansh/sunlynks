@@ -32,7 +32,7 @@ export default function Home() {
                 </div>
               </div>
               <Image
-                src="https://placehold.co/600/400.png"
+                src="https://placehold.co/600x400.png"
                 width="600"
                 height="400"
                 alt="Hero"

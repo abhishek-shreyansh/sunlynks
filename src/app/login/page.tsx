@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Sun } from "lucide-react"
+import Image from "next/image"
 
 export default function LoginPage() {
   return (
@@ -11,9 +11,9 @@ export default function LoginPage() {
       <Card className="mx-auto max-w-sm">
         <CardHeader className="space-y-1 text-center">
             <Link href="/" className="inline-block mx-auto" aria-label="Home">
-                <Sun className="w-12 h-12 text-primary" />
+                <Image src="/logo.png" alt="Sunlynks Logo" width="150" height="40" />
             </Link>
-          <CardTitle className="text-2xl font-bold">Welcome Back!</CardTitle>
+          <CardTitle className="text-2xl font-bold pt-4">Welcome Back!</CardTitle>
           <CardDescription>Enter your email below to login to your account</CardDescription>
         </CardHeader>
         <CardContent>

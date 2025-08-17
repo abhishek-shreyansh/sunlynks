@@ -19,6 +19,7 @@ import {
   LogOut,
   MoreVertical,
 } from 'lucide-react';
+import Image from 'next/image';
 
 export function DashboardHeader() {
   return (
@@ -30,7 +31,7 @@ export function DashboardHeader() {
           className="hidden md:flex items-center justify-center"
           prefetch={false}
         >
-          <span className="text-xl font-bold">Sunlynks</span>
+          <Image src="/logo.png" alt="Sunlynks Logo" width={120} height={30} />
         </Link>
       </div>
 
